@@ -35,9 +35,9 @@ fun PoseSilhouetteOverlay(
         val top = (size.height - boxH) * 0.42f
         val unitScale = (boxW / 100f).coerceAtMost(boxH / 100f)
         withTransform({
-            translate(left + boxW / 2f, top)
-            if (mirrored) scale(-1f, 1f, Offset.Zero)
+            translate(left, top)
             scale(unitScale, unitScale, Offset.Zero)
+            if (mirrored) scale(-1f, 1f, Offset(50f, 50f))
         }) {
             drawPath(path = path, color = color)
             drawPath(path = path, color = color.copy(alpha = 0.95f), style = Stroke(width = 1.2f))
