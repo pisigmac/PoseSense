@@ -24,7 +24,7 @@ class SceneAndPoseAnalyzer(
     private val mainHandler = Handler(Looper.getMainLooper())
     private val running = AtomicBoolean(false)
     private var lastLabelTimeMs = 0L
-    private var cachedLabels: List<String> = emptyList()
+    @Volatile private var cachedLabels: List<String> = emptyList()
     @Volatile var isFrontCamera: Boolean = false
 
     private val poseDetector = PoseDetection.getClient(
